@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Payment - ANXHORA Premium">
+    <meta name="author" content="ANSHPREET SINGH">
+    <title>Payment | ANXHORA</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .payment-page {
+            min-height: 100vh;
+            padding: 120px 5% 50px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+        
+        .light-theme .payment-page {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .payment-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .payment-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        .payment-form-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .payment-method {
+            padding: 1rem;
+            border: 2px solid var(--card-border);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover,
+        .payment-method.active {
+            border-color: var(--accent-primary);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-primary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .order-summary-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            border-top: 2px solid var(--card-border);
+            margin-top: 1rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .pay-btn {
+            width: 100%;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .pay-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .back-home:hover {
+            color: var(--accent-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary-section {
+                position: static;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <a href="../index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        Back to Home
+    </a>
+    
+    <div class="payment-page">
+        <div class="payment-wrapper">
+            <h1 class="page-title">Secure Payment</h1>
+            
+            <div class="payment-container">
+                <div class="payment-form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-credit-card"></i>
+                        Payment Method
+                    </h2>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method active" onclick="selectMethod(this, 'card')">
+                            <i class="fas fa-credit-card"></i>
+                            <p>Card</p>
+                        </div>
+                        <div class="payment-method" onclick="selectMethod(this, 'upi')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <p>UPI</p>
+                        </div>
+                        <div class="payment-method" onclick="selectMethod(this, 'netbanking')">
+                            <i class="fas fa-university"></i>
+                            <p>Net Banking</p>
+                        </div>
+                    </div>
+                    
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="pay-btn">
+                            <i class="fas fa-lock"></i>
+                            Pay Securely
+                        </button>
+                        
+                        <div class="secure-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Your payment information is encrypted and secure</span>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="order-summary-section">
+                    <h2 class="section-title">Order Summary</h2>
+                    
+                    <div id="order-items">
+                        <!-- Items will be loaded here -->
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span>Total Amount</span>
+                        <span id="total-amount">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const cart = JSON.parse(localStorage.getItem('anxhora_cart')) || [];
+        
+        function selectMethod(element, method) {
+            document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        function loadOrderSummary() {
+            const container = document.getElementById('order-items');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">No items in cart</p>';
+                document.getElementById('total-amount').textContent = '₹0';
+                return;
+            }
+            
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                subtotal += item.price * item.quantity;
+                return `
+                    <div class="summary-item">
+                        <span>${item.name} x ${item.quantity}</span>
+                        <span>₹${(item.price * item.quantity).toLocaleString()}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            const tax = subtotal * 0.18;
+            const total = Math.round(subtotal + tax);
+            
+            // Add tax row
+            container.innerHTML += `
+                <div class="summary-item">
+                    <span>Tax (18% GST)</span>
+                    <span>₹${Math.round(tax).toLocaleString()}</span>
+                </div>
+            `;
+            
+            document.getElementById('total-amount').textContent = `₹${total.toLocaleString()}`;
+        }
+        
+        // Handle payment form submission
+        document.getElementById('payment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate payment processing
+            const payBtn = this.querySelector('.pay-btn');
+            payBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            payBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Store order in localStorage for admin panel
+                const order = {
+                    id: 'ORD' + Date.now(),
+                    items: [...cart],
+                    total: document.getElementById('total-amount').textContent,
+                    date: new Date().toISOString(),
+                    status: 'completed',
+                    customer: JSON.parse(localStorage.getItem('anxhora_user') || '{}')
+                };
+                
+                const orders = JSON.parse(localStorage.getItem('anxhora_orders') || '[]');
+                orders.push(order);
+                localStorage.setItem('anxhora_orders', JSON.stringify(orders));
+                
+                // Clear cart
+                localStorage.removeItem('anxhora_cart');
+                
+                // Show success
+                payBtn.innerHTML = '<i class="fas fa-check-circle"></i> Payment Successful!';
+                payBtn.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+                
+                setTimeout(() => {
+                    alert('Payment successful! Order ID: ' + order.id);
+                    window.location.href = '../index.html';
+                }, 1500);
+            }, 2000);
+        });
+        
+        // Initialize
+        loadOrderSummary();
+    </script>
+</body>
+</html>

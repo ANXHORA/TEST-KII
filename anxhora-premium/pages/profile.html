@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profile & Settings - ANXHORA Premium">
+    <meta name="author" content="ANSHPREET SINGH">
+    <title>Profile & Settings | ANXHORA</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-page {
+            min-height: 100vh;
+            padding: 120px 5% 50px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+        
+        .light-theme .profile-page {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .profile-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+        
+        .profile-sidebar {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+            text-align: center;
+            height: fit-content;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .profile-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-email {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-menu {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .profile-menu li {
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-menu li:hover,
+        .profile-menu li.active {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--accent-primary);
+        }
+        
+        .profile-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-primary);
+        }
+        
+        .settings-group {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .settings-group:last-child {
+            border-bottom: none;
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .setting-info h4 {
+            margin-bottom: 0.3rem;
+        }
+        
+        .setting-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-tertiary);
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        
+        input:checked + .toggle-slider {
+            background: var(--accent-gradient);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
+        .btn-save {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .back-home:hover {
+            color: var(--accent-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <a href="../index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        Back to Home
+    </a>
+    
+    <div class="profile-page">
+        <div class="profile-wrapper">
+            <h1 class="page-title">Profile & Settings</h1>
+            
+            <div class="profile-grid">
+                <div class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="profile-name" id="user-name">Guest User</h3>
+                    <p class="profile-email" id="user-email">guest@example.com</p>
+                    
+                    <ul class="profile-menu">
+                        <li class="active" onclick="showSection('profile')">
+                            <i class="fas fa-user"></i> Profile
+                        </li>
+                        <li onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i> Settings
+                        </li>
+                        <li onclick="showSection('orders')">
+                            <i class="fas fa-box"></i> Orders
+                        </li>
+                        <li onclick="showSection('membership')">
+                            <i class="fas fa-crown"></i> Membership
+                        </li>
+                        <li onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="profile-content">
+                    <!-- Profile Section -->
+                    <div id="profile" class="content-section active">
+                        <h2 class="section-title">Profile Information</h2>
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profile-name" placeholder="Your Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profile-email" placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profile-phone" placeholder="+91 98765 43210">
+                            </div>
+                            <button type="submit" class="btn-save">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Settings Section -->
+                    <div id="settings" class="content-section">
+                        <h2 class="section-title">Settings</h2>
+                        
+                        <div class="settings-group">
+                            <h3 style="margin-bottom: 1rem;">Appearance</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Dark Mode</h4>
+                                    <p>Toggle dark theme on/off</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="dark-mode-toggle" checked onchange="toggleTheme()">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Visual Effects</h4>
+                                    <p>Enable animations and effects</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="effects-toggle" checked onchange="toggleEffects()">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 style="margin-bottom: 1rem;">Notifications</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Email Notifications</h4>
+                                    <p>Receive updates via email</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Order Updates</h4>
+                                    <p>Get notified about order status</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Orders Section -->
+                    <div id="orders" class="content-section">
+                        <h2 class="section-title">Order History</h2>
+                        <div id="orders-list">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Membership Section -->
+                    <div id="membership" class="content-section">
+                        <h2 class="section-title">Membership Status</h2>
+                        <div id="membership-status">
+                            <p style="color: var(--text-secondary);">No active membership</p>
+                            <a href="../index.html#membership" class="btn-save" style="display: inline-block; margin-top: 1rem; text-decoration: none;">
+                                <i class="fas fa-crown"></i> Upgrade Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Load user data
+        const user = JSON.parse(localStorage.getItem('anxhora_user')) || {};
+        document.getElementById('user-name').textContent = user.email?.split('@')[0] || 'Guest User';
+        document.getElementById('user-email').textContent = user.email || 'guest@example.com';
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.profile-menu li').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            if (sectionId === 'orders') {
+                loadOrders();
+            }
+        }
+        
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-theme');
+            body.classList.toggle('light-theme');
+            localStorage.setItem('anxhora_theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+        }
+        
+        function toggleEffects() {
+            const body = document.body;
+            body.classList.toggle('no-effects');
+        }
+        
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('anxhora_orders') || '[]');
+            const container = document.getElementById('orders-list');
+            
+            if (orders.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">No orders yet</p>';
+                return;
+            }
+            
+            container.innerHTML = orders.map(order => `
+                <div style="background: var(--bg-tertiary); padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <strong>${order.id}</strong>
+                        <span style="color: ${order.status === 'completed' ? '#00b894' : '#fdcb6e'};">
+                            ${order.status.toUpperCase()}
+                        </span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">${order.date}</p>
+                    <p><strong>Total:</strong> ${order.total}</p>
+                </div>
+            `).join('');
+        }
+        
+        function logout() {
+            localStorage.removeItem('anxhora_user');
+            window.location.href = '../index.html';
+        }
+        
+        // Profile form handler
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Profile updated successfully!');
+        });
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.innerHTML = `<i class="fas fa-check-circle"></i><span>${message}</span>`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #ffd700, #ff6b35);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                z-index: 3000;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

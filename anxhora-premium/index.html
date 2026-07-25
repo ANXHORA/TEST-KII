@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ANXHORA - Premium Membership & Custom Solutions. Request demos, explore membership plans starting at ₹29, and connect for bespoke experiences.">
+    <meta name="keywords" content="ANXHORA, premium membership, demo request, custom solutions, luxury experience, ANSHPREET SINGH">
+    <meta name="author" content="ANSHPREET SINGH">
+    <meta name="theme-color" content="#0a0a0a">
+    
+    <title>ANXHORA | Premium Inquiry & Membership</title>
+    
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <!-- Custom Cursor -->
+    <div id="cursor-follower"></div>
+    <div id="cursor-dot"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">ANXHORA</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#inquiry">Inquiry</a></li>
+            <li><a href="pages/login.html">Login</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="cart-btn" class="nav-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </button>
+            <button id="theme-toggle" class="nav-icon">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button id="effects-toggle" class="nav-icon">
+                <i class="fas fa-magic"></i>
+            </button>
+            <a href="pages/profile.html" class="nav-icon">
+                <i class="fas fa-user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- 3D Canvas Background -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Hero Section with 3D Book -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="book-container">
+                <div class="book" id="story-book">
+                    <div class="book-cover front">
+                        <div class="cover-design">
+                            <h1>ANXHORA</h1>
+                            <p class="subtitle">The Story of Excellence</p>
+                            <div class="cover-decoration"></div>
+                        </div>
+                    </div>
+                    <div class="book-pages">
+                        <div class="page" data-page="1">
+                            <div class="page-content">
+                                <h2>Chapter 1: The Beginning</h2>
+                                <p>In the heart of innovation, ANXHORA was born from a vision to redefine luxury and excellence. Every detail matters, every moment counts.</p>
+                                <div class="page-image"></div>
+                            </div>
+                        </div>
+                        <div class="page" data-page="2">
+                            <div class="page-content">
+                                <h2>Chapter 2: The Journey</h2>
+                                <p>Through dedication and passion, we've crafted experiences that transcend expectations. Our commitment to quality remains unwavering.</p>
+                                <div class="page-image"></div>
+                            </div>
+                        </div>
+                        <div class="page" data-page="3">
+                            <div class="page-content">
+                                <h2>Chapter 3: The Vision</h2>
+                                <p>Looking forward, we continue to push boundaries, creating solutions that inspire and empower those who seek the extraordinary.</p>
+                                <div class="page-image"></div>
+                            </div>
+                        </div>
+                        <div class="page" data-page="4">
+                            <div class="page-content">
+                                <h2>Chapter 4: Your Story</h2>
+                                <p>Now, you become part of our narrative. Join us in crafting a legacy of excellence, innovation, and unparalleled experiences.</p>
+                                <div class="page-image"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-cover back"></div>
+                </div>
+                <div class="page-progress-bar">
+                    <div class="progress-fill" id="page-progress"></div>
+                </div>
+            </div>
+            
+            <div class="hero-text">
+                <h1 class="hero-title">Welcome to <span class="gradient-text">ANXHORA</span></h1>
+                <p class="hero-subtitle">Where Luxury Meets Innovation</p>
+                <p class="hero-description">Experience the pinnacle of premium services. From exclusive memberships to custom solutions, we craft experiences that define excellence.</p>
+                <div class="hero-cta">
+                    <a href="#membership" class="btn btn-primary">Explore Membership</a>
+                    <a href="#inquiry" class="btn btn-secondary">Request Demo</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll to Explore</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Our Story</h2>
+                <p class="section-subtitle">A Legacy of Excellence Since Inception</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>ANXHORA represents more than just a brand—it embodies a philosophy of relentless pursuit of perfection. Founded on the principles of innovation, quality, and customer-centricity, we have grown to become a beacon of excellence in our industry.</p>
+                    
+                    <p>Our journey began with a simple yet powerful idea: that everyone deserves access to premium experiences that elevate their lifestyle. Through years of dedicated research, development, and unwavering commitment to our values, we've created an ecosystem where luxury meets accessibility.</p>
+                    
+                    <p>Every product we offer, every service we provide, and every interaction we facilitate is designed with one goal in mind: to exceed your expectations. Our team of experts works tirelessly to ensure that every detail is perfect, every experience is memorable, and every moment with ANXHORA is extraordinary.</p>
+                    
+                    <p>We believe in transparency, integrity, and building lasting relationships with our community. Your success is our success, and we're committed to being your partner in achieving greatness.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>10K+</h3>
+                            <p>Happy Members</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>500+</h3>
+                            <p>Premium Products</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>98%</h3>
+                            <p>Satisfaction Rate</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>24/7</h3>
+                            <p>Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="floating-elements">
+                        <div class="float-element element-1"><i class="fas fa-star"></i></div>
+                        <div class="float-element element-2"><i class="fas fa-gem"></i></div>
+                        <div class="float-element element-3"><i class="fas fa-crown"></i></div>
+                        <div class="float-element element-4"><i class="fas fa-medal"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Premium Products</h2>
+                <p class="section-subtitle">Curated Excellence for Discerning Individuals</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card" data-product="1">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Audio System</h3>
+                        <p>Experience crystal-clear sound with our flagship audio solution.</p>
+                        <div class="product-price">₹4,999</div>
+                        <button class="btn btn-add-cart" onclick="addToCart(1, 'Premium Audio System', 4999)">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-product="2">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <i class="fas fa-watch"></i>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Luxury Timepiece</h3>
+                        <p>Elegant design meets precision engineering in this masterpiece.</p>
+                        <div class="product-price">₹12,999</div>
+                        <button class="btn btn-add-cart" onclick="addToCart(2, 'Luxury Timepiece', 12999)">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-product="3">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Professional Workstation</h3>
+                        <p>Power and performance for the modern professional.</p>
+                        <div class="product-price">₹89,999</div>
+                        <button class="btn btn-add-cart" onclick="addToCart(3, 'Professional Workstation', 89999)">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-product="4">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pro Camera Kit</h3>
+                        <p>Capture life's moments with professional-grade equipment.</p>
+                        <div class="product-price">₹65,999</div>
+                        <button class="btn btn-add-cart" onclick="addToCart(4, 'Pro Camera Kit', 65999)">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section id="membership" class="membership-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Membership Plans</h2>
+                <p class="section-subtitle">Choose Your Path to Excellence</p>
+            </div>
+            
+            <div class="membership-grid">
+                <div class="membership-card starter">
+                    <div class="membership-header">
+                        <h3>Starter</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">29</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="membership-features">
+                        <li><i class="fas fa-check"></i> Access to Basic Products</li>
+                        <li><i class="fas fa-check"></i> Monthly Newsletter</li>
+                        <li><i class="fas fa-check"></i> Community Support</li>
+                        <li><i class="fas fa-check"></i> Exclusive Deals</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Priority Support</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Early Access</li>
+                    </ul>
+                    <button class="btn btn-membership" onclick="selectMembership('starter', 29)">
+                        Choose Starter
+                    </button>
+                </div>
+                
+                <div class="membership-card premium popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="membership-header">
+                        <h3>Premium</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">49</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="membership-features">
+                        <li><i class="fas fa-check"></i> All Starter Features</li>
+                        <li><i class="fas fa-check"></i> Priority Support 24/7</li>
+                        <li><i class="fas fa-check"></i> Early Access to Products</li>
+                        <li><i class="fas fa-check"></i> Exclusive Events</li>
+                        <li><i class="fas fa-check"></i> Personal Consultant</li>
+                        <li><i class="fas fa-check"></i> Free Shipping</li>
+                    </ul>
+                    <button class="btn btn-membership btn-highlighted" onclick="selectMembership('premium', 49)">
+                        Choose Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inquiry Section -->
+    <section id="inquiry" class="inquiry-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let's Create Something Extraordinary Together</p>
+            </div>
+            
+            <div class="inquiry-content">
+                <div class="inquiry-form-container">
+                    <form id="inquiry-form" class="inquiry-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="demo">Request a Demo</option>
+                                <option value="membership">Membership Inquiry</option>
+                                <option value="custom">Custom Solutions</option>
+                                <option value="support">Technical Support</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-paper-plane"></i> Send Inquiry
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="inquiry-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Visit Us</h4>
+                            <p>123 Premium Street, Luxury District<br>Mumbai, Maharashtra 400001</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Call Us</h4>
+                            <p>+91 98765 43210<br>+91 12345 67890</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Email Us</h4>
+                            <p>hello@anxhora.com<br>support@anxhora.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>ANXHORA</h3>
+                    <p>Redefining Luxury & Excellence</p>
+                    <p class="creator-credit">Crafted by <strong>ANSHPREET SINGH</strong></p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#products">Products</a></li>
+                            <li><a href="#membership">Membership</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="link-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="pages/login.html">Login</a></li>
+                            <li><a href="pages/cart.html">Cart</a></li>
+                            <li><a href="pages/payment.html">Payment</a></li>
+                            <li><a href="admin/dashboard.html">Admin</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="link-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Refund Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 ANXHORA. All rights reserved. | Designed & Developed by <strong>ANSHPREET SINGH</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <button class="modal-close" onclick="closeModal('cart-modal')">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total-amount">₹0</span>
+                </div>
+                <button class="btn btn-checkout" onclick="window.location.href='pages/payment.html'">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/three-scene.js"></script>
+    <script src="js/book-animation.js"></script>
+</body>
+</html>

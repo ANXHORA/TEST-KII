@@ -1,0 +1,17 @@
+```
+# Compressed files
+*.zip
+
+# Dependencies
+node_modules/
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.tmp
+
+# Environment
+.env
+.env.local
+*.env.*
+```
