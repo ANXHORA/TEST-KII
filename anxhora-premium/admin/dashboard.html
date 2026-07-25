@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - ANXHORA Premium Management">
+    <meta name="author" content="ANSHPREET SINGH">
+    <title>Admin Dashboard | ANXHORA</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --admin-bg: #0f0f1a;
+            --admin-sidebar: #1a1a2e;
+            --admin-card: #16213e;
+            --admin-accent: #ffd700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--admin-bg);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .admin-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: var(--admin-sidebar);
+            padding: 2rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+            display: block;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: #b0b0b0;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--admin-accent);
+        }
+        
+        .sidebar-menu i {
+            width: 20px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--admin-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+        }
+        
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        
+        /* Tables */
+        .data-table {
+            background: var(--admin-card);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+        
+        .table-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            color: #b0b0b0;
+            font-weight: 500;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-completed {
+            background: rgba(0, 184, 148, 0.2);
+            color: #00b894;
+        }
+        
+        .status-pending {
+            background: rgba(253, 203, 110, 0.2);
+            color: #fdcb6e;
+        }
+        
+        .action-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            background: var(--admin-accent);
+            color: #000;
+            border-color: var(--admin-accent);
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Login Page */
+        .admin-login {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+        }
+        
+        .login-box {
+            background: var(--admin-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #b0b0b0;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--admin-accent);
+        }
+        
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            color: #000;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="admin-login">
+        <div class="login-box">
+            <h2>Admin Login</h2>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="admin-username" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-password" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Dashboard -->
+    <div id="dashboard-screen" class="admin-container" style="display: none;">
+        <aside class="sidebar">
+            <span class="sidebar-brand">ANXHORA Admin</span>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="showSection('overview')"><i class="fas fa-home"></i> Overview</a></li>
+                <li><a href="#" onclick="showSection('orders')"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                <li><a href="#" onclick="showSection('inquiries')"><i class="fas fa-envelope"></i> Inquiries</a></li>
+                <li><a href="#" onclick="showSection('members')"><i class="fas fa-users"></i> Members</a></li>
+                <li><a href="#" onclick="showSection('products')"><i class="fas fa-box"></i> Products</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <header class="header">
+                <h1 id="page-title">Dashboard Overview</h1>
+                <div class="admin-user">
+                    <span>Admin</span>
+                    <div class="admin-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Overview Section -->
+            <section id="overview" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-card-value" id="total-orders">0</div>
+                                <div class="stat-card-label">Total Orders</div>
+                            </div>
+                            <div class="stat-card-icon" style="background: rgba(0, 184, 148, 0.2); color: #00b894;">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-card-value" id="total-revenue">₹0</div>
+                                <div class="stat-card-label">Total Revenue</div>
+                            </div>
+                            <div class="stat-card-icon" style="background: rgba(255, 215, 0, 0.2); color: #ffd700;">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-card-value" id="total-inquiries">0</div>
+                                <div class="stat-card-label">Inquiries</div>
+                            </div>
+                            <div class="stat-card-icon" style="background: rgba(52, 152, 219, 0.2); color: #3498db;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-card-value" id="total-members">0</div>
+                                <div class="stat-card-label">Active Members</div>
+                            </div>
+                            <div class="stat-card-icon" style="background: rgba(255, 107, 53, 0.2); color: #ff6b35;">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="data-table">
+                    <h3 class="table-title">Recent Orders</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Orders Section -->
+            <section id="orders" class="section">
+                <div class="data-table">
+                    <h3 class="table-title">All Orders</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-orders">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Inquiries Section -->
+            <section id="inquiries" class="section">
+                <div class="data-table">
+                    <h3 class="table-title">Customer Inquiries</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inquiries-list">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Members Section -->
+            <section id="members" class="section">
+                <div class="data-table">
+                    <h3 class="table-title">Active Memberships</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Plan</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-list">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Products Section -->
+            <section id="products" class="section">
+                <div class="data-table">
+                    <h3 class="table-title">Products Management</h3>
+                    <p style="color: #b0b0b0;">Product management features coming soon...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script>
+        // Check if already logged in
+        const adminSession = localStorage.getItem('anxhora_admin_session');
+        if (adminSession) {
+            showDashboard();
+        }
+        
+        // Login form handler
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            
+            // Simple authentication (in production, use proper backend auth)
+            if (username === 'admin' && password === 'admin123') {
+                localStorage.setItem('anxhora_admin_session', JSON.stringify({
+                    username: username,
+                    loginTime: new Date().toISOString()
+                }));
+                showDashboard();
+            } else {
+                alert('Invalid credentials! Use admin/admin123');
+            }
+        });
+        
+        function showDashboard() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard-screen').style.display = 'grid';
+            loadDashboardData();
+        }
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.sidebar-menu a').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            const titles = {
+                overview: 'Dashboard Overview',
+                orders: 'Orders Management',
+                inquiries: 'Customer Inquiries',
+                members: 'Members Management',
+                products: 'Products Management'
+            };
+            
+            document.getElementById('page-title').textContent = titles[sectionId];
+            
+            if (sectionId === 'orders') loadOrders();
+            if (sectionId === 'inquiries') loadInquiries();
+        }
+        
+        function loadDashboardData() {
+            const orders = JSON.parse(localStorage.getItem('anxhora_orders') || '[]');
+            const inquiries = JSON.parse(localStorage.getItem('anxhora_inquiries') || '[]');
+            
+            // Update stats
+            document.getElementById('total-orders').textContent = orders.length;
+            document.getElementById('total-inquiries').textContent = inquiries.length;
+            
+            // Calculate revenue
+            const totalRevenue = orders.reduce((sum, order) => {
+                return sum + parseInt(order.total.replace(/[^0-9]/g, '')) || 0;
+            }, 0);
+            document.getElementById('total-revenue').textContent = `₹${totalRevenue.toLocaleString()}`;
+            
+            // Count members (from cart memberships)
+            const cart = JSON.parse(localStorage.getItem('anxhora_cart') || '[]');
+            const memberships = cart.filter(item => item.name.includes('Membership'));
+            document.getElementById('total-members').textContent = memberships.length;
+            
+            // Load recent orders
+            const recentOrders = orders.slice(-5).reverse();
+            document.getElementById('recent-orders').innerHTML = recentOrders.map(order => `
+                <tr>
+                    <td>${order.id}</td>
+                    <td>${order.customer?.email || 'Guest'}</td>
+                    <td>${order.total}</td>
+                    <td><span class="status-badge status-${order.status}">${order.status}</span></td>
+                    <td>${new Date(order.date).toLocaleDateString()}</td>
+                </tr>
+            `).join('') || '<tr><td colspan="5" style="text-align: center;">No orders yet</td></tr>';
+        }
+        
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('anxhora_orders') || '[]');
+            document.getElementById('all-orders').innerHTML = orders.reverse().map(order => `
+                <tr>
+                    <td>${order.id}</td>
+                    <td>${order.customer?.email || 'Guest'}</td>
+                    <td>${order.items?.length || 0} items</td>
+                    <td>${order.total}</td>
+                    <td><span class="status-badge status-${order.status}">${order.status}</span></td>
+                    <td>${new Date(order.date).toLocaleDateString()}</td>
+                    <td>
+                        <button class="action-btn" onclick="viewOrder('${order.id}')">View</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="7" style="text-align: center;">No orders found</td></tr>';
+        }
+        
+        function loadInquiries() {
+            const inquiries = JSON.parse(localStorage.getItem('anxhora_inquiries') || '[]');
+            document.getElementById('inquiries-list').innerHTML = inquiries.reverse().map(inquiry => `
+                <tr>
+                    <td>${inquiry.name}</td>
+                    <td>${inquiry.email}</td>
+                    <td>${inquiry.subject}</td>
+                    <td>${inquiry.message?.substring(0, 50)}...</td>
+                    <td>${new Date(inquiry.date).toLocaleDateString()}</td>
+                    <td><span class="status-badge status-pending">${inquiry.status}</span></td>
+                </tr>
+            `).join('') || '<tr><td colspan="6" style="text-align: center;">No inquiries yet</td></tr>';
+        }
+        
+        function viewOrder(orderId) {
+            const orders = JSON.parse(localStorage.getItem('anxhora_orders') || '[]');
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                alert(`Order Details:\n\nID: ${order.id}\nTotal: ${order.total}\nStatus: ${order.status}\nItems: ${JSON.stringify(order.items, null, 2)}`);
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('anxhora_admin_session');
+            location.reload();
+        }
+    </script>
+</body>
+</html>
